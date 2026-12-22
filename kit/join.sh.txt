@@ -1,0 +1,4 @@
+#!/bin/bash
+# bash join.sh Output_Name.mp4   (after audio.py and render.py)
+set -e
+ffmpeg -y -loglevel error -f concat -i l.txt -i mix.wav -map 0:v -map 1:a -c:v copy -af loudnorm=I=-15:TP=-1.5 -ar 48000 -c:a aac -b:a 192k -movflags +faststart -shortest "$1"
