@@ -4,6 +4,7 @@ from art import *
 import cairosvg,io
 W,H=1920,1080
 from stories import STORIES,TITLE
+from voices import clean
 TM=json.load(open('long.json')) if os.path.exists('long.json') else None
 def eyes(c,xs,y,r,e,t,col=K,ph=0):
     bl=(t+ph)%4.1<.14
@@ -192,9 +193,15 @@ def state(i,t):
     for n,a in S.items():
         if a['k']=='olive' and STORIES[i][1]=='meadow' and a['y']<700:a['fly']=1
     return S
+WHO={'star':'starry','wisp':'cloud'}
+def talk(i,S,t):
+    for w,a,b in TM[i].get('who',[]):
+        if a<=t<b:
+            for q in S.values():
+                if q['k']==WHO.get(w,w):q['y']-=9*abs(math.sin((t-a)*5.5))*min(1,(t-a)*5,(b-t)*5)
 ORD=('moon','cloudp','house','boat','starry','mara','flower','hog','puff')
 def frame(c,t):
-    i=max(j for j in range(len(TM)) if TM[j]['start']<=t or j==0);st=TM[i];title,bg,_,L=STORIES[i];S=state(i,t)
+    i=max(j for j in range(len(TM)) if TM[j]['start']<=t or j==0);st=TM[i];title,bg,_,L=STORIES[i];S=state(i,t);talk(i,S,t)
     c.set_source_surface(place(bg));c.paint();it=list(S.items())
     if bg=='sea':
         for n,a in it:
@@ -236,7 +243,7 @@ def frame(c,t):
         pass
     for (r0,r1),(w,g,ch) in zip(st['rows'],L):
         if r0<=t<r1+.7:
-            al=ease((t-r0)/.3)*(1-ease((t-r1-.35)/.35));ws=w.split();ls=[w]
+            w=clean(w);al=ease((t-r0)/.3)*(1-ease((t-r1-.35)/.35));ws=w.split();ls=[w]
             if len(w)>50:
                 j=min(range(1,len(ws)),key=lambda j:abs(len(' '.join(ws[:j]))-len(' '.join(ws[j:]))));ls=[' '.join(ws[:j]),' '.join(ws[j:])]
             for k,l in enumerate(ls):txt(c,l,960,1034-(len(ls)-1-k)*62,52,'#FFFFFF','BalooV700',13,al)

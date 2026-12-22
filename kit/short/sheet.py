@@ -1,6 +1,6 @@
 from short import *
 import numpy as np,cv2
-T=[1.5,20,45,62,71]
+T=[1.5,2.5,5,8,11]
 R=[]
 for t in T:
     s=C.ImageSurface(C.FORMAT_ARGB32,W,H);frame(C.Context(s),t);R.append(cv2.resize(np.frombuffer(s.get_data(),np.uint8).reshape(H,W,4)[:,:,:3],(360,640),interpolation=3))

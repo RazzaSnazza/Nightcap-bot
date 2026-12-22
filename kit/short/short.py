@@ -1,12 +1,16 @@
 # TEMPLATE for a one-minute vertical video with the regular cast. Rewrite SHOTS and scene() for each story.
-import cast,art
+import cast,art,os
 art.W,art.H=1080,1920
 from art import *
 W,H=1080,1920
 END=cues[-1][2]+1.0;DUR=END+5.2
 TITLE=['Pip and the','Lost Star']
 SHOTS=[('field',0,END*.5),('sky',END*.5,END)]   # name, start, end: set these from cues.json, one shot every 4 to 8 seconds
-def who(c,k,x,y,s=1,e='open',v=0,fly=0,t=0):cast.draw(c,k,k,dict(k=k,x=x,y=y,s=s,a=1,e=e,v=v,fly=fly),t)
+SPEAK=json.load(open('who.json')) if os.path.exists('who.json') else []
+def who(c,k,x,y,s=1,e='open',v=0,fly=0,t=0):   # a character bobs while it speaks
+    for w,a,b in SPEAK:
+        if a<=t<b and cast.WHO.get(w,w)==k:y-=12*abs(math.sin((t-a)*5.5))*min(1,(t-a)*5,(b-t)*5)
+    cast.draw(c,k,k,dict(k=k,x=x,y=y,s=s,a=1,e=e,v=v,fly=fly),t)
 @lru_cache(None)
 def back(n):
     def f(c):
