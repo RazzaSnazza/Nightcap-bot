@@ -1,6 +1,6 @@
 import subprocess,os
 from multiprocessing import Pool
-from art import *
+from short import *
 F=30
 def job(x):
     i,(n,a,b)=x;fa,fb=round(a*F),round(b*F);tmp=f's{i:02}.tmp.mp4'

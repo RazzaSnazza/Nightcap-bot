@@ -1,5 +1,5 @@
 import numpy as np,soundfile as sf
-from art import DUR
+from short import DUR
 from scipy.signal import butter,sosfilt,resample_poly
 sr=48000;n=int(sr*DUR);t=np.arange(n)/sr;rng=np.random.default_rng(3)
 v,_=sf.read('voice.wav');v=resample_poly(v,2,1);V=np.zeros(n);V[:min(n,len(v))]=v[:n]

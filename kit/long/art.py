@@ -12,7 +12,8 @@ def pulse(t,ts,d=.38):
         u=t-a
         if 0<=u<d+.25:v=max(v,cl(u/.06)*cl((d+.25-u)/.25))
     return v
-cues=json.load(open('cues.json'));END=67.4;DUR=72.6
+import os
+cues=json.load(open('cues.json')) if os.path.exists('cues.json') else [];END=67.4;DUR=72.6
 def fill(c,col,a=1):c.set_source_rgba(*hx(col,a));c.fill()
 def both(c,col,lw=10):
     c.set_source_rgba(*hx(col));c.fill_preserve();c.set_source_rgba(*hx(K));c.set_line_width(lw);c.set_line_join(C.LINE_JOIN_ROUND);c.set_line_cap(C.LINE_CAP_ROUND);c.stroke()

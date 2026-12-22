@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800" role="img" aria-label="A robot in a purple starry nightcap reading a glowing storybook in front of a yellow moon" style="display: block">
+<rect width="800" height="800" fill="#2A1F6B"></rect>
+<circle cx="400" cy="385" r="312" fill="#FFC83D"></circle>
+<circle cx="205" cy="300" r="34" fill="#F2B21F"></circle>
+<circle cx="158" cy="405" r="20" fill="#F2B21F"></circle>
+<circle cx="628" cy="395" r="24" fill="#F2B21F"></circle>
+<path d="M110 165l11 27 27 11-27 11-11 27-11-27-27-11 27-11z" fill="#FFF3CC"></path>
+<path d="M712 270l9 22 22 9-22 9-9 22-9-22-22-9 22-9z" fill="#FFF3CC"></path>
+<g stroke="#17103F" stroke-width="16" stroke-linejoin="round" stroke-linecap="round">
+<rect x="295" y="490" width="210" height="170" rx="40" fill="#8FA9E8"></rect>
+<rect x="166" y="338" width="70" height="112" rx="26" fill="#8FA9E8"></rect>
+<rect x="564" y="338" width="70" height="112" rx="26" fill="#8FA9E8"></rect>
+<rect x="204" y="246" width="392" height="288" rx="96" fill="#EEF3FF"></rect>
+<rect x="246" y="306" width="308" height="180" rx="72" fill="#17103F"></rect>
+<path d="M250 242C268 130 370 62 478 82C576 100 632 158 646 226C594 192 556 190 532 242Z" fill="#7A55F2"></path>
+<path d="M478 82C520 118 538 176 532 242" fill="none" stroke-width="12"></path>
+<circle cx="652" cy="242" r="36" fill="#CDBDFF"></circle>
+<rect x="226" y="212" width="348" height="66" rx="33" fill="#CDBDFF"></rect>
+</g>
+<path d="M345 145l9 22 22 9-22 9-9 22-9-22-22-9 22-9z" fill="#FFE08A"></path>
+<path d="M440 108l9 22 22 9-22 9-9 22-9-22-22-9 22-9z" fill="#FFE08A"></path>
+<ellipse cx="334" cy="386" rx="31" ry="42" fill="#5CF2E3"></ellipse>
+<ellipse cx="466" cy="386" rx="31" ry="42" fill="#5CF2E3"></ellipse>
+<circle cx="344" cy="370" r="11" fill="#FFFFFF"></circle>
+<circle cx="476" cy="370" r="11" fill="#FFFFFF"></circle>
+<path d="M374 432Q400 460 426 432" fill="none" stroke="#5CF2E3" stroke-width="12" stroke-linecap="round"></path>
+<g stroke="#17103F" stroke-width="16" stroke-linejoin="round" stroke-linecap="round">
+<path d="M400 590C340 540 240 534 156 562L176 706C250 682 340 690 400 738C460 690 550 682 624 706L644 562C560 534 460 540 400 590Z" fill="#F0483E"></path>
+<path d="M400 576C345 530 262 522 186 542L200 672C268 656 348 664 400 706Z" fill="#FFF6D6"></path>
+<path d="M400 576C455 530 538 522 614 542L600 672C532 656 452 664 400 706Z" fill="#FFF6D6"></path>
+</g>
+<g fill="none" stroke="#D9A441" stroke-width="11" stroke-linecap="round">
+<path d="M236 574C282 570 326 578 358 600"></path>
+<path d="M241 614C284 610 328 618 358 640"></path>
+<path d="M564 574C518 570 474 578 442 600"></path>
+<path d="M559 614C516 610 472 618 442 640"></path>
+</g>
+<g stroke="#17103F" stroke-width="16">
+<circle cx="172" cy="622" r="37" fill="#8FA9E8"></circle>
+<circle cx="628" cy="622" r="37" fill="#8FA9E8"></circle>
+</g>
+</svg>
