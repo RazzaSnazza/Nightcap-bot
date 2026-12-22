@@ -12,6 +12,6 @@ for i,(title,bg,_,L) in enumerate(STORIES):
     ti=None
     if title:
         out.append(np.zeros(sr,'f4'));t+=1;ti=add(title+'.',2.2)
-    for s,g,_c in L:rows.append(add(s,g*1.12))
+    for s,g,_c in L:rows.append(add(s,g*.95))
     C.append(dict(start=st,title=ti,rows=rows,who=who,end=t));print(title,round(st),round(t),flush=True)
 sf.write('voice.wav',room(np.concatenate(out)),sr);json.dump(C,open('long.json','w'));print('total',t)

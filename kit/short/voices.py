@@ -5,16 +5,16 @@ from fractions import Fraction
 SR=24000
 # name: (voice mix, speed, pitch in semitones, loudness)
 CAST={
-'story':({'bm_george':.7,'af_nicole':.3},.74,-.3,1.0),
-'bot':({'bm_george':.7,'af_nicole':.3},.78,1.2,1.0),
-'pip':({'bf_lily':1},.90,3.6,.92),
-'olive':({'bf_emma':1},.78,-.6,1.0),
-'ember':({'bf_isabella':.7,'af_nicole':.3},.84,2.6,.95),
-'mara':({'bf_alice':.6,'bf_emma':.4},.82,0,1.0),
-'wisp':({'af_nicole':.6,'bf_emma':.4},.84,1.2,1.0),
-'moon':({'bm_lewis':.7,'bm_george':.3},.76,-1.2,1.0),
-'hills':({'bm_lewis':1},.72,-3.2,1.0),
-'star':({'bf_lily':.5,'bf_isabella':.5},.86,4.6,.9),
+'story':({'bm_george':.7,'af_nicole':.3},.85,-.3,1.0),
+'bot':({'bm_george':.7,'af_nicole':.3},.88,1.2,1.0),
+'pip':({'bf_lily':1},.99,3.6,.92),
+'olive':({'bf_emma':1},.87,-.6,1.0),
+'ember':({'bf_isabella':.7,'af_nicole':.3},.94,2.6,.95),
+'mara':({'bf_alice':.6,'bf_emma':.4},.92,0,1.0),
+'wisp':({'af_nicole':.6,'bf_emma':.4},.93,1.2,1.0),
+'moon':({'bm_lewis':.7,'bm_george':.3},.85,-1.2,1.0),
+'hills':({'bm_lewis':1},.80,-3.2,1.0),
+'star':({'bf_lily':.5,'bf_isabella':.5},.96,4.6,.9),
 }
 TAGLINES={'bot':'Beep, boop, time to snooze.','pip':'Small paws, big heart!','olive':"Hoo-hoo! I'm here for you.",'ember':'A little puff is just enough.','mara':'Safe and sound, all around.','wisp':'Soft and slow, off I go.'}
 _k=None
@@ -47,7 +47,7 @@ def part(who,w):
 def speak(s,marks=None):   # marks collects (who, start, end) in seconds
     P=split(s);o=[]
     for i,(w,x) in enumerate(P):
-        if i:o.append(np.zeros(int(SR*(.16 if P[i-1][1][-1] in ',;' else .34)),'f4'))
+        if i:o.append(np.zeros(int(SR*(.13 if P[i-1][1][-1] in ',;' else .28)),'f4'))
         a=part(w,x);n=sum(map(len,o));o.append(a)
         if marks is not None:marks.append((w,n/SR,(n+len(a))/SR))
     return np.concatenate(o)
